@@ -1,0 +1,5242 @@
+openapi: 3.0.3
+info:
+  title: API Posgrado
+  version: 1.0.0
+  description: Sistema de gestión de ceremonias de graduación
+paths:
+  /api/activar-cuenta/:
+    post:
+      operationId: activar_cuenta_create
+      tags:
+      - activar-cuenta
+      security:
+      - Bearer: []
+      - Bearer: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/asignacion-butaca/:
+    get:
+      operationId: asignacion_butaca_list
+      parameters:
+      - name: limite
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: pagina
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - asignacion-butaca
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAsignacionButacaList'
+          description: ''
+    post:
+      operationId: asignacion_butaca_create
+      tags:
+      - asignacion-butaca
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AsignacionButaca'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AsignacionButaca'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AsignacionButaca'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsignacionButaca'
+          description: ''
+  /api/asignacion-butaca/{id}/:
+    get:
+      operationId: asignacion_butaca_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this asignacion butaca.
+        required: true
+      tags:
+      - asignacion-butaca
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsignacionButaca'
+          description: ''
+    put:
+      operationId: asignacion_butaca_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this asignacion butaca.
+        required: true
+      tags:
+      - asignacion-butaca
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AsignacionButaca'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AsignacionButaca'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AsignacionButaca'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsignacionButaca'
+          description: ''
+    patch:
+      operationId: asignacion_butaca_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this asignacion butaca.
+        required: true
+      tags:
+      - asignacion-butaca
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAsignacionButaca'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAsignacionButaca'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAsignacionButaca'
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsignacionButaca'
+          description: ''
+    delete:
+      operationId: asignacion_butaca_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this asignacion butaca.
+        required: true
+      tags:
+      - asignacion-butaca
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '204':
+          description: No response body
+  /api/asistencias/:
+    get:
+      operationId: asistencias_list
+      parameters:
+      - name: limite
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: pagina
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - asistencias
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAsistenciaList'
+          description: ''
+    post:
+      operationId: asistencias_create
+      tags:
+      - asistencias
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AsistenciaCrear'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AsistenciaCrear'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AsistenciaCrear'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsistenciaCrear'
+          description: ''
+  /api/asistencias/{id}/:
+    get:
+      operationId: asistencias_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this asistencia.
+        required: true
+      tags:
+      - asistencias
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asistencia'
+          description: ''
+    put:
+      operationId: asistencias_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this asistencia.
+        required: true
+      tags:
+      - asistencias
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Asistencia'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Asistencia'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Asistencia'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asistencia'
+          description: ''
+    patch:
+      operationId: asistencias_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this asistencia.
+        required: true
+      tags:
+      - asistencias
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAsistencia'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAsistencia'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAsistencia'
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asistencia'
+          description: ''
+    delete:
+      operationId: asistencias_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this asistencia.
+        required: true
+      tags:
+      - asistencias
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '204':
+          description: No response body
+  /api/butacas/:
+    get:
+      operationId: butacas_list
+      parameters:
+      - name: limite
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: pagina
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - butacas
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedButacaList'
+          description: ''
+    post:
+      operationId: butacas_create
+      tags:
+      - butacas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ButacaCrear'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ButacaCrear'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ButacaCrear'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ButacaCrear'
+          description: ''
+  /api/butacas/{id}/:
+    get:
+      operationId: butacas_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this butaca.
+        required: true
+      tags:
+      - butacas
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Butaca'
+          description: ''
+    put:
+      operationId: butacas_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this butaca.
+        required: true
+      tags:
+      - butacas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Butaca'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Butaca'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Butaca'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Butaca'
+          description: ''
+    patch:
+      operationId: butacas_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this butaca.
+        required: true
+      tags:
+      - butacas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedButaca'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedButaca'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedButaca'
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Butaca'
+          description: ''
+    delete:
+      operationId: butacas_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this butaca.
+        required: true
+      tags:
+      - butacas
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '204':
+          description: No response body
+  /api/colaciones/:
+    get:
+      operationId: colaciones_list
+      parameters:
+      - name: limite
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: pagina
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - colaciones
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedColacionList'
+          description: ''
+    post:
+      operationId: colaciones_create
+      tags:
+      - colaciones
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Colacion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Colacion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Colacion'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Colacion'
+          description: ''
+  /api/colaciones/{id}/:
+    get:
+      operationId: colaciones_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this colacion.
+        required: true
+      tags:
+      - colaciones
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Colacion'
+          description: ''
+    put:
+      operationId: colaciones_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this colacion.
+        required: true
+      tags:
+      - colaciones
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Colacion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Colacion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Colacion'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Colacion'
+          description: ''
+    patch:
+      operationId: colaciones_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this colacion.
+        required: true
+      tags:
+      - colaciones
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedColacion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedColacion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedColacion'
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Colacion'
+          description: ''
+    delete:
+      operationId: colaciones_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this colacion.
+        required: true
+      tags:
+      - colaciones
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '204':
+          description: No response body
+  /api/comunicado-colacion/:
+    get:
+      operationId: comunicado_colacion_list
+      parameters:
+      - name: limite
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: pagina
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - comunicado-colacion
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedComunicadoColacionList'
+          description: ''
+    post:
+      operationId: comunicado_colacion_create
+      tags:
+      - comunicado-colacion
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ComunicadoColacion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ComunicadoColacion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ComunicadoColacion'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComunicadoColacion'
+          description: ''
+  /api/comunicado-colacion/{id}/:
+    get:
+      operationId: comunicado_colacion_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this comunicado colacion.
+        required: true
+      tags:
+      - comunicado-colacion
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComunicadoColacion'
+          description: ''
+    put:
+      operationId: comunicado_colacion_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this comunicado colacion.
+        required: true
+      tags:
+      - comunicado-colacion
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ComunicadoColacion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ComunicadoColacion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ComunicadoColacion'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComunicadoColacion'
+          description: ''
+    patch:
+      operationId: comunicado_colacion_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this comunicado colacion.
+        required: true
+      tags:
+      - comunicado-colacion
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedComunicadoColacion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedComunicadoColacion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedComunicadoColacion'
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComunicadoColacion'
+          description: ''
+    delete:
+      operationId: comunicado_colacion_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this comunicado colacion.
+        required: true
+      tags:
+      - comunicado-colacion
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '204':
+          description: No response body
+  /api/comunicados/:
+    get:
+      operationId: comunicados_list
+      parameters:
+      - name: limite
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: pagina
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - comunicados
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedComunicadoList'
+          description: ''
+    post:
+      operationId: comunicados_create
+      tags:
+      - comunicados
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ComunicadoCrear'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ComunicadoCrear'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ComunicadoCrear'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComunicadoCrear'
+          description: ''
+  /api/comunicados/{id}/:
+    get:
+      operationId: comunicados_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this comunicado.
+        required: true
+      tags:
+      - comunicados
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comunicado'
+          description: ''
+    put:
+      operationId: comunicados_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this comunicado.
+        required: true
+      tags:
+      - comunicados
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Comunicado'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Comunicado'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Comunicado'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comunicado'
+          description: ''
+    patch:
+      operationId: comunicados_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this comunicado.
+        required: true
+      tags:
+      - comunicados
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedComunicado'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedComunicado'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedComunicado'
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comunicado'
+          description: ''
+    delete:
+      operationId: comunicados_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this comunicado.
+        required: true
+      tags:
+      - comunicados
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '204':
+          description: No response body
+  /api/csrf/:
+    get:
+      operationId: csrf_retrieve
+      tags:
+      - csrf
+      security:
+      - Bearer: []
+      - Bearer: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/estado:
+    get:
+      operationId: aaaaaaa
+      summary: API para obtener el estado de la aplicación
+      tags:
+      - estado
+      security:
+      - Bearer: []
+      - Bearer: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/grados/:
+    get:
+      operationId: grados_list
+      parameters:
+      - name: limite
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: pagina
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - grados
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedGradoAcademicoList'
+          description: ''
+    post:
+      operationId: grados_create
+      tags:
+      - grados
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GradoAcademico'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/GradoAcademico'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/GradoAcademico'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GradoAcademico'
+          description: ''
+  /api/grados/{id}/:
+    get:
+      operationId: grados_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this grado academico.
+        required: true
+      tags:
+      - grados
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GradoAcademico'
+          description: ''
+    put:
+      operationId: grados_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this grado academico.
+        required: true
+      tags:
+      - grados
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GradoAcademico'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/GradoAcademico'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/GradoAcademico'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GradoAcademico'
+          description: ''
+    patch:
+      operationId: grados_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this grado academico.
+        required: true
+      tags:
+      - grados
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedGradoAcademico'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedGradoAcademico'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedGradoAcademico'
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GradoAcademico'
+          description: ''
+    delete:
+      operationId: grados_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this grado academico.
+        required: true
+      tags:
+      - grados
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '204':
+          description: No response body
+  /api/login/:
+    post:
+      operationId: login_create
+      tags:
+      - login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Login'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/menciones/:
+    get:
+      operationId: menciones_list
+      parameters:
+      - name: limite
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: pagina
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - menciones
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedMencionList'
+          description: ''
+    post:
+      operationId: menciones_create
+      tags:
+      - menciones
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Mencion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Mencion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Mencion'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mencion'
+          description: ''
+  /api/menciones/{id}/:
+    get:
+      operationId: menciones_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this mencion.
+        required: true
+      tags:
+      - menciones
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mencion'
+          description: ''
+    put:
+      operationId: menciones_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this mencion.
+        required: true
+      tags:
+      - menciones
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Mencion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Mencion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Mencion'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mencion'
+          description: ''
+    patch:
+      operationId: menciones_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this mencion.
+        required: true
+      tags:
+      - menciones
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedMencion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedMencion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedMencion'
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mencion'
+          description: ''
+    delete:
+      operationId: menciones_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this mencion.
+        required: true
+      tags:
+      - menciones
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '204':
+          description: No response body
+  /api/modulos/:
+    get:
+      operationId: modulos_list
+      parameters:
+      - name: limite
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: pagina
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - modulos
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedModuloList'
+          description: ''
+    post:
+      operationId: modulos_create
+      tags:
+      - modulos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Modulo'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Modulo'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Modulo'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Modulo'
+          description: ''
+  /api/modulos/{id}/:
+    get:
+      operationId: modulos_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this modulo.
+        required: true
+      tags:
+      - modulos
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Modulo'
+          description: ''
+    put:
+      operationId: modulos_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this modulo.
+        required: true
+      tags:
+      - modulos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Modulo'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Modulo'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Modulo'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Modulo'
+          description: ''
+    patch:
+      operationId: modulos_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this modulo.
+        required: true
+      tags:
+      - modulos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedModulo'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedModulo'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedModulo'
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Modulo'
+          description: ''
+    delete:
+      operationId: modulos_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this modulo.
+        required: true
+      tags:
+      - modulos
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '204':
+          description: No response body
+  /api/niveles/:
+    get:
+      operationId: niveles_list
+      parameters:
+      - name: limite
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: pagina
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - niveles
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedNivelList'
+          description: ''
+    post:
+      operationId: niveles_create
+      tags:
+      - niveles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Nivel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Nivel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Nivel'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Nivel'
+          description: ''
+  /api/niveles/{id}/:
+    get:
+      operationId: niveles_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this nivel.
+        required: true
+      tags:
+      - niveles
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Nivel'
+          description: ''
+    put:
+      operationId: niveles_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this nivel.
+        required: true
+      tags:
+      - niveles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Nivel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Nivel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Nivel'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Nivel'
+          description: ''
+    patch:
+      operationId: niveles_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this nivel.
+        required: true
+      tags:
+      - niveles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedNivel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedNivel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedNivel'
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Nivel'
+          description: ''
+    delete:
+      operationId: niveles_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this nivel.
+        required: true
+      tags:
+      - niveles
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '204':
+          description: No response body
+  /api/personas/:
+    get:
+      operationId: personas_list
+      parameters:
+      - name: limite
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: pagina
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - personas
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPersonaList'
+          description: ''
+    post:
+      operationId: personas_create
+      tags:
+      - personas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Persona'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Persona'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Persona'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Persona'
+          description: ''
+  /api/personas/{id}/:
+    get:
+      operationId: personas_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this persona.
+        required: true
+      tags:
+      - personas
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Persona'
+          description: ''
+    put:
+      operationId: personas_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this persona.
+        required: true
+      tags:
+      - personas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Persona'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Persona'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Persona'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Persona'
+          description: ''
+    patch:
+      operationId: personas_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this persona.
+        required: true
+      tags:
+      - personas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPersona'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPersona'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPersona'
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Persona'
+          description: ''
+    delete:
+      operationId: personas_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this persona.
+        required: true
+      tags:
+      - personas
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '204':
+          description: No response body
+  /api/programas/:
+    get:
+      operationId: programas_list
+      parameters:
+      - name: limite
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: pagina
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - programas
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProgramaList'
+          description: ''
+    post:
+      operationId: programas_create
+      tags:
+      - programas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Programa'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Programa'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Programa'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Programa'
+          description: ''
+  /api/programas/{id}/:
+    get:
+      operationId: programas_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this programa.
+        required: true
+      tags:
+      - programas
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Programa'
+          description: ''
+    put:
+      operationId: programas_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this programa.
+        required: true
+      tags:
+      - programas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Programa'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Programa'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Programa'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Programa'
+          description: ''
+    patch:
+      operationId: programas_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this programa.
+        required: true
+      tags:
+      - programas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPrograma'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPrograma'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPrograma'
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Programa'
+          description: ''
+    delete:
+      operationId: programas_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this programa.
+        required: true
+      tags:
+      - programas
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '204':
+          description: No response body
+  /api/refresh/:
+    post:
+      operationId: refresh_create
+      tags:
+      - refresh
+      security:
+      - Bearer: []
+      - Bearer: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/roles/:
+    get:
+      operationId: roles_list
+      parameters:
+      - name: limite
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: pagina
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - roles
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRolList'
+          description: ''
+    post:
+      operationId: roles_create
+      tags:
+      - roles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Rol'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Rol'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Rol'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rol'
+          description: ''
+  /api/roles/{id}/:
+    get:
+      operationId: roles_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this rol.
+        required: true
+      tags:
+      - roles
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rol'
+          description: ''
+    put:
+      operationId: roles_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this rol.
+        required: true
+      tags:
+      - roles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Rol'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Rol'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Rol'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rol'
+          description: ''
+    patch:
+      operationId: roles_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this rol.
+        required: true
+      tags:
+      - roles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRol'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRol'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRol'
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rol'
+          description: ''
+    delete:
+      operationId: roles_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this rol.
+        required: true
+      tags:
+      - roles
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '204':
+          description: No response body
+  /api/salas/:
+    get:
+      operationId: salas_list
+      parameters:
+      - name: limite
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: pagina
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - salas
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSalaList'
+          description: ''
+    post:
+      operationId: salas_create
+      tags:
+      - salas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Sala'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Sala'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Sala'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sala'
+          description: ''
+  /api/salas/{id}/:
+    get:
+      operationId: salas_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this sala.
+        required: true
+      tags:
+      - salas
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sala'
+          description: ''
+    put:
+      operationId: salas_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this sala.
+        required: true
+      tags:
+      - salas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Sala'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Sala'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Sala'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sala'
+          description: ''
+    patch:
+      operationId: salas_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this sala.
+        required: true
+      tags:
+      - salas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSala'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSala'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSala'
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sala'
+          description: ''
+    delete:
+      operationId: salas_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this sala.
+        required: true
+      tags:
+      - salas
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '204':
+          description: No response body
+  /api/titulados/:
+    get:
+      operationId: titulados_list
+      parameters:
+      - name: limite
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: pagina
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - titulados
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTituladoList'
+          description: ''
+    post:
+      operationId: titulados_create
+      tags:
+      - titulados
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Titulado'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Titulado'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Titulado'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Titulado'
+          description: ''
+  /api/titulados/{id}/:
+    get:
+      operationId: titulados_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this titulado.
+        required: true
+      tags:
+      - titulados
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Titulado'
+          description: ''
+    put:
+      operationId: titulados_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this titulado.
+        required: true
+      tags:
+      - titulados
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Titulado'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Titulado'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Titulado'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Titulado'
+          description: ''
+    patch:
+      operationId: titulados_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this titulado.
+        required: true
+      tags:
+      - titulados
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTitulado'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTitulado'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTitulado'
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Titulado'
+          description: ''
+    delete:
+      operationId: titulados_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this titulado.
+        required: true
+      tags:
+      - titulados
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '204':
+          description: No response body
+  /api/usuarios/:
+    get:
+      operationId: usuarios_list
+      parameters:
+      - name: limite
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: pagina
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - usuarios
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedUsuarioList'
+          description: ''
+    post:
+      operationId: usuarios_create
+      tags:
+      - usuarios
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UsuarioCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UsuarioCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UsuarioCreate'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioCreate'
+          description: ''
+  /api/usuarios-roles/:
+    get:
+      operationId: usuarios_roles_list
+      parameters:
+      - name: limite
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: pagina
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - usuarios-roles
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedUsuarioRolList'
+          description: ''
+    post:
+      operationId: usuarios_roles_create
+      tags:
+      - usuarios-roles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UsuarioRol'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UsuarioRol'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UsuarioRol'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioRol'
+          description: ''
+  /api/usuarios-roles/{id}/:
+    get:
+      operationId: usuarios_roles_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this usuario rol.
+        required: true
+      tags:
+      - usuarios-roles
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioRol'
+          description: ''
+    put:
+      operationId: usuarios_roles_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this usuario rol.
+        required: true
+      tags:
+      - usuarios-roles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UsuarioRol'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UsuarioRol'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UsuarioRol'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioRol'
+          description: ''
+    patch:
+      operationId: usuarios_roles_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this usuario rol.
+        required: true
+      tags:
+      - usuarios-roles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUsuarioRol'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUsuarioRol'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUsuarioRol'
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioRol'
+          description: ''
+    delete:
+      operationId: usuarios_roles_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this usuario rol.
+        required: true
+      tags:
+      - usuarios-roles
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '204':
+          description: No response body
+  /api/usuarios/{id}/:
+    get:
+      operationId: usuarios_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this cuenta.
+        required: true
+      tags:
+      - usuarios
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Usuario'
+          description: ''
+    put:
+      operationId: usuarios_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this cuenta.
+        required: true
+      tags:
+      - usuarios
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UsuarioCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UsuarioCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UsuarioCreate'
+        required: true
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioCreate'
+          description: ''
+    patch:
+      operationId: usuarios_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this cuenta.
+        required: true
+      tags:
+      - usuarios
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUsuarioCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUsuarioCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUsuarioCreate'
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioCreate'
+          description: ''
+    delete:
+      operationId: usuarios_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this cuenta.
+        required: true
+      tags:
+      - usuarios
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '204':
+          description: No response body
+  /api/usuarios/perfil/:
+    get:
+      operationId: usuarios_perfil_retrieve
+      tags:
+      - usuarios
+      security:
+      - Bearer: []
+      - Bearer: []
+      responses:
+        '200':
+          description: No response body
+components:
+  schemas:
+    AsignacionButaca:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        colacion:
+          type: string
+          format: uuid
+        titulado:
+          type: string
+          format: uuid
+        butaca:
+          type: string
+          format: uuid
+      required:
+      - butaca
+      - colacion
+      - estado
+      - fecha_creacion
+      - fecha_modificacion
+      - id
+      - titulado
+      - transaccion
+      - usuario_creacion
+      - usuario_modificacion
+    Asistencia:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        fecha_registro:
+          type: string
+          format: date
+        asistencia:
+          $ref: '#/components/schemas/AsistenciaEnum'
+        observacion:
+          type: string
+          nullable: true
+          maxLength: 150
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        asignacion_butaca:
+          type: string
+          format: uuid
+      required:
+      - asignacion_butaca
+      - asistencia
+      - estado
+      - fecha_creacion
+      - fecha_modificacion
+      - fecha_registro
+      - id
+      - transaccion
+      - usuario_creacion
+      - usuario_modificacion
+    AsistenciaCrear:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        fecha_registro:
+          type: string
+          format: date
+          readOnly: true
+        asistencia:
+          $ref: '#/components/schemas/AsistenciaEnum'
+        observacion:
+          type: string
+          nullable: true
+          maxLength: 150
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        asignacion_butaca:
+          type: string
+          format: uuid
+      required:
+      - asignacion_butaca
+      - asistencia
+      - estado
+      - fecha_creacion
+      - fecha_modificacion
+      - fecha_registro
+      - id
+      - transaccion
+      - usuario_creacion
+      - usuario_modificacion
+    AsistenciaEnum:
+      enum:
+      - ASISTIO
+      - NO_ASISTIO
+      - JUSTIFICADO
+      type: string
+      description: |-
+        * `ASISTIO` - Asistió
+        * `NO_ASISTIO` - No asistió
+        * `JUSTIFICADO` - Justificado
+    BlankEnum:
+      enum:
+      - ''
+    Butaca:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        fila:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        columna:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        codigo_butaca:
+          type: string
+          maxLength: 150
+        estado_butaca:
+          $ref: '#/components/schemas/EstadoButacaEnum'
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        nivel:
+          type: string
+          format: uuid
+      required:
+      - codigo_butaca
+      - columna
+      - estado
+      - estado_butaca
+      - fecha_creacion
+      - fecha_modificacion
+      - fila
+      - id
+      - nivel
+      - transaccion
+      - usuario_creacion
+      - usuario_modificacion
+    ButacaCrear:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        fila:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        columna:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        codigo_butaca:
+          type: string
+          maxLength: 150
+        estado_butaca:
+          allOf:
+          - $ref: '#/components/schemas/EstadoButacaEnum'
+          readOnly: true
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        nivel:
+          type: string
+          format: uuid
+      required:
+      - codigo_butaca
+      - columna
+      - estado
+      - estado_butaca
+      - fecha_creacion
+      - fecha_modificacion
+      - fila
+      - id
+      - nivel
+      - transaccion
+      - usuario_creacion
+      - usuario_modificacion
+    Colacion:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        fecha_colacion:
+          type: string
+          format: date
+        turno:
+          type: string
+          maxLength: 150
+        descripcion:
+          type: string
+          maxLength: 150
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        sala:
+          type: string
+          format: uuid
+      required:
+      - descripcion
+      - estado
+      - fecha_colacion
+      - fecha_creacion
+      - fecha_modificacion
+      - id
+      - sala
+      - transaccion
+      - turno
+      - usuario_creacion
+      - usuario_modificacion
+    Comunicado:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        foto:
+          type: string
+          maxLength: 150
+        fecha_expiracion:
+          type: string
+          format: date-time
+        estado_comunicado:
+          $ref: '#/components/schemas/EstadoComunicadoEnum'
+        descripcion:
+          type: string
+          maxLength: 150
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        colaciones:
+          type: array
+          items:
+            type: string
+            format: uuid
+          readOnly: true
+      required:
+      - colaciones
+      - descripcion
+      - estado
+      - estado_comunicado
+      - fecha_creacion
+      - fecha_expiracion
+      - fecha_modificacion
+      - foto
+      - id
+      - transaccion
+      - usuario_creacion
+      - usuario_modificacion
+    ComunicadoColacion:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        comunicado:
+          type: string
+          format: uuid
+        colacion:
+          type: string
+          format: uuid
+      required:
+      - colacion
+      - comunicado
+      - estado
+      - fecha_creacion
+      - fecha_modificacion
+      - id
+      - transaccion
+      - usuario_creacion
+      - usuario_modificacion
+    ComunicadoCrear:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        foto:
+          type: string
+          maxLength: 150
+        fecha_expiracion:
+          type: string
+          format: date-time
+        estado_comunicado:
+          allOf:
+          - $ref: '#/components/schemas/EstadoComunicadoEnum'
+          readOnly: true
+        descripcion:
+          type: string
+          maxLength: 150
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        colaciones:
+          type: array
+          items:
+            type: string
+            format: uuid
+          readOnly: true
+      required:
+      - colaciones
+      - descripcion
+      - estado
+      - estado_comunicado
+      - fecha_creacion
+      - fecha_expiracion
+      - fecha_modificacion
+      - foto
+      - id
+      - transaccion
+      - usuario_creacion
+      - usuario_modificacion
+    EstadoButacaEnum:
+      enum:
+      - FUNCIONANDO
+      - EN_MANTENIMIENTO
+      - FUERA_DE_SERVICIO
+      type: string
+      description: |-
+        * `FUNCIONANDO` - Funcionando
+        * `EN_MANTENIMIENTO` - En Mantenimiento
+        * `FUERA_DE_SERVICIO` - Fuera de Servicio
+    EstadoComunicadoEnum:
+      enum:
+      - PUBLICADO
+      - CANCELADO
+      - EXPIRADO
+      type: string
+      description: |-
+        * `PUBLICADO` - Publicado
+        * `CANCELADO` - Cancelado
+        * `EXPIRADO` - Expirado
+    GeneroEnum:
+      enum:
+      - MASCULINO
+      - FEMENINO
+      type: string
+      description: |-
+        * `MASCULINO` - Masculino
+        * `FEMENINO` - Femenino
+    GradoAcademico:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        grado_academico:
+          type: string
+          maxLength: 150
+        jerarquia:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+      required:
+      - estado
+      - fecha_creacion
+      - fecha_modificacion
+      - grado_academico
+      - id
+      - jerarquia
+      - transaccion
+      - usuario_creacion
+      - usuario_modificacion
+    Login:
+      type: object
+      properties:
+        usuario:
+          type: string
+        contrasena:
+          type: string
+          writeOnly: true
+      required:
+      - contrasena
+      - usuario
+    Mencion:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        mencion:
+          type: string
+          maxLength: 150
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+      required:
+      - estado
+      - fecha_creacion
+      - fecha_modificacion
+      - id
+      - mencion
+      - transaccion
+      - usuario_creacion
+      - usuario_modificacion
+    Modulo:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        label:
+          type: string
+          maxLength: 50
+        url:
+          type: string
+          maxLength: 50
+        nombre:
+          type: string
+          maxLength: 50
+        propiedades: {}
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        modulo:
+          type: integer
+          nullable: true
+      required:
+      - estado
+      - fecha_creacion
+      - fecha_modificacion
+      - id
+      - label
+      - nombre
+      - transaccion
+      - url
+      - usuario_creacion
+      - usuario_modificacion
+    Nivel:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        numero_nivel:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        nombre_nivel:
+          type: string
+          nullable: true
+          maxLength: 50
+        filas:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        columnas:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        sala:
+          type: string
+          format: uuid
+      required:
+      - columnas
+      - estado
+      - fecha_creacion
+      - fecha_modificacion
+      - filas
+      - id
+      - numero_nivel
+      - sala
+      - transaccion
+      - usuario_creacion
+      - usuario_modificacion
+    NullEnum:
+      enum:
+      - null
+    PaginatedAsignacionButacaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AsignacionButaca'
+    PaginatedAsistenciaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Asistencia'
+    PaginatedButacaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Butaca'
+    PaginatedColacionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Colacion'
+    PaginatedComunicadoColacionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ComunicadoColacion'
+    PaginatedComunicadoList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Comunicado'
+    PaginatedGradoAcademicoList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/GradoAcademico'
+    PaginatedMencionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Mencion'
+    PaginatedModuloList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Modulo'
+    PaginatedNivelList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Nivel'
+    PaginatedPersonaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Persona'
+    PaginatedProgramaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Programa'
+    PaginatedRolList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Rol'
+    PaginatedSalaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sala'
+    PaginatedTituladoList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Titulado'
+    PaginatedUsuarioList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Usuario'
+    PaginatedUsuarioRolList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?pagina=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/UsuarioRol'
+    PatchedAsignacionButaca:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        colacion:
+          type: string
+          format: uuid
+        titulado:
+          type: string
+          format: uuid
+        butaca:
+          type: string
+          format: uuid
+    PatchedAsistencia:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        fecha_registro:
+          type: string
+          format: date
+        asistencia:
+          $ref: '#/components/schemas/AsistenciaEnum'
+        observacion:
+          type: string
+          nullable: true
+          maxLength: 150
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        asignacion_butaca:
+          type: string
+          format: uuid
+    PatchedButaca:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        fila:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        columna:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        codigo_butaca:
+          type: string
+          maxLength: 150
+        estado_butaca:
+          $ref: '#/components/schemas/EstadoButacaEnum'
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        nivel:
+          type: string
+          format: uuid
+    PatchedColacion:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        fecha_colacion:
+          type: string
+          format: date
+        turno:
+          type: string
+          maxLength: 150
+        descripcion:
+          type: string
+          maxLength: 150
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        sala:
+          type: string
+          format: uuid
+    PatchedComunicado:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        foto:
+          type: string
+          maxLength: 150
+        fecha_expiracion:
+          type: string
+          format: date-time
+        estado_comunicado:
+          $ref: '#/components/schemas/EstadoComunicadoEnum'
+        descripcion:
+          type: string
+          maxLength: 150
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        colaciones:
+          type: array
+          items:
+            type: string
+            format: uuid
+          readOnly: true
+    PatchedComunicadoColacion:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        comunicado:
+          type: string
+          format: uuid
+        colacion:
+          type: string
+          format: uuid
+    PatchedGradoAcademico:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        grado_academico:
+          type: string
+          maxLength: 150
+        jerarquia:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+    PatchedMencion:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        mencion:
+          type: string
+          maxLength: 150
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+    PatchedModulo:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        label:
+          type: string
+          maxLength: 50
+        url:
+          type: string
+          maxLength: 50
+        nombre:
+          type: string
+          maxLength: 50
+        propiedades: {}
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        modulo:
+          type: integer
+          nullable: true
+    PatchedNivel:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        numero_nivel:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        nombre_nivel:
+          type: string
+          nullable: true
+          maxLength: 50
+        filas:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        columnas:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        sala:
+          type: string
+          format: uuid
+    PatchedPersona:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        codigo_verificacion:
+          type: string
+          description: Implementación pendiente. A la hora de consultar butaca aún
+            no pedir código de verificación, y dejarlo vacío al crear persona.
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        nro_documento:
+          type: string
+          maxLength: 30
+        nombres:
+          type: string
+          maxLength: 100
+        primer_apellido:
+          type: string
+          maxLength: 50
+        segundo_apellido:
+          type: string
+          nullable: true
+          maxLength: 50
+        expedido:
+          type: string
+          nullable: true
+          maxLength: 30
+        pais_documento:
+          type: string
+          nullable: true
+          maxLength: 50
+        genero:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/GeneroEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        celular:
+          type: string
+          maxLength: 20
+        observacion:
+          type: string
+          nullable: true
+          maxLength: 255
+        fecha_nacimiento:
+          type: string
+          format: date
+          nullable: true
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+    PatchedPrograma:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        nombre_programa:
+          type: string
+          maxLength: 100
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        grado_academico:
+          type: integer
+        mencion:
+          type: integer
+          nullable: true
+    PatchedRol:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        rol:
+          type: string
+          maxLength: 50
+        nombre:
+          type: string
+          maxLength: 100
+        descripcion:
+          type: string
+          maxLength: 255
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+    PatchedSala:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        nombre_sala:
+          type: string
+          maxLength: 150
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+    PatchedTitulado:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        fecha_titulacion:
+          type: string
+          format: date-time
+          nullable: true
+        grado_posgraduante:
+          type: string
+          maxLength: 100
+        mencion:
+          type: string
+          nullable: true
+          maxLength: 100
+        serie:
+          type: string
+          maxLength: 50
+        nro_titulo:
+          type: string
+          maxLength: 50
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        persona:
+          type: string
+          format: uuid
+        programa:
+          type: string
+          format: uuid
+    PatchedUsuarioCreate:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        nombre_usuario:
+          type: string
+          maxLength: 50
+        contrasena:
+          type: string
+          maxLength: 255
+        correo_electronico:
+          type: string
+          nullable: true
+          maxLength: 255
+        intentos:
+          type: integer
+          readOnly: true
+        codigo_desbloqueo:
+          type: string
+          readOnly: true
+          nullable: true
+        codigo_recuperacion:
+          type: string
+          readOnly: true
+          nullable: true
+        codigo_transaccion:
+          type: string
+          readOnly: true
+          nullable: true
+        codigo_activacion:
+          type: string
+          readOnly: true
+          nullable: true
+        fecha_bloqueo:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        url_foto:
+          type: string
+          nullable: true
+          maxLength: 50
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        persona:
+          type: string
+          format: uuid
+          nullable: true
+    PatchedUsuarioRol:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        fecha_inicio:
+          type: string
+          format: date
+        fecha_fin:
+          type: string
+          format: date
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        rol:
+          type: integer
+        usuario:
+          type: string
+          format: uuid
+    Persona:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        codigo_verificacion:
+          type: string
+          description: Implementación pendiente. A la hora de consultar butaca aún
+            no pedir código de verificación, y dejarlo vacío al crear persona.
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        nro_documento:
+          type: string
+          maxLength: 30
+        nombres:
+          type: string
+          maxLength: 100
+        primer_apellido:
+          type: string
+          maxLength: 50
+        segundo_apellido:
+          type: string
+          nullable: true
+          maxLength: 50
+        expedido:
+          type: string
+          nullable: true
+          maxLength: 30
+        pais_documento:
+          type: string
+          nullable: true
+          maxLength: 50
+        genero:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/GeneroEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        celular:
+          type: string
+          maxLength: 20
+        observacion:
+          type: string
+          nullable: true
+          maxLength: 255
+        fecha_nacimiento:
+          type: string
+          format: date
+          nullable: true
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+      required:
+      - celular
+      - estado
+      - fecha_creacion
+      - fecha_modificacion
+      - id
+      - nombres
+      - nro_documento
+      - primer_apellido
+      - transaccion
+      - usuario_creacion
+      - usuario_modificacion
+    Programa:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        nombre_programa:
+          type: string
+          maxLength: 100
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        grado_academico:
+          type: integer
+        mencion:
+          type: integer
+          nullable: true
+      required:
+      - estado
+      - fecha_creacion
+      - fecha_modificacion
+      - grado_academico
+      - id
+      - nombre_programa
+      - transaccion
+      - usuario_creacion
+      - usuario_modificacion
+    Rol:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        rol:
+          type: string
+          maxLength: 50
+        nombre:
+          type: string
+          maxLength: 100
+        descripcion:
+          type: string
+          maxLength: 255
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+      required:
+      - descripcion
+      - estado
+      - fecha_creacion
+      - fecha_modificacion
+      - id
+      - nombre
+      - rol
+      - transaccion
+      - usuario_creacion
+      - usuario_modificacion
+    Sala:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        nombre_sala:
+          type: string
+          maxLength: 150
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+      required:
+      - estado
+      - fecha_creacion
+      - fecha_modificacion
+      - id
+      - nombre_sala
+      - transaccion
+      - usuario_creacion
+      - usuario_modificacion
+    Titulado:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        fecha_titulacion:
+          type: string
+          format: date-time
+          nullable: true
+        grado_posgraduante:
+          type: string
+          maxLength: 100
+        mencion:
+          type: string
+          nullable: true
+          maxLength: 100
+        serie:
+          type: string
+          maxLength: 50
+        nro_titulo:
+          type: string
+          maxLength: 50
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        persona:
+          type: string
+          format: uuid
+        programa:
+          type: string
+          format: uuid
+      required:
+      - estado
+      - fecha_creacion
+      - fecha_modificacion
+      - grado_posgraduante
+      - id
+      - nro_titulo
+      - persona
+      - programa
+      - serie
+      - transaccion
+      - usuario_creacion
+      - usuario_modificacion
+    Usuario:
+      type: object
+      properties:
+        nombre_usuario:
+          type: string
+          maxLength: 50
+        correo_electronico:
+          type: string
+          nullable: true
+          maxLength: 255
+        url_foto:
+          type: string
+          nullable: true
+          maxLength: 50
+        persona:
+          type: string
+          format: uuid
+          nullable: true
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - fecha_creacion
+      - fecha_modificacion
+      - id
+      - nombre_usuario
+    UsuarioCreate:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        nombre_usuario:
+          type: string
+          maxLength: 50
+        contrasena:
+          type: string
+          maxLength: 255
+        correo_electronico:
+          type: string
+          nullable: true
+          maxLength: 255
+        intentos:
+          type: integer
+          readOnly: true
+        codigo_desbloqueo:
+          type: string
+          readOnly: true
+          nullable: true
+        codigo_recuperacion:
+          type: string
+          readOnly: true
+          nullable: true
+        codigo_transaccion:
+          type: string
+          readOnly: true
+          nullable: true
+        codigo_activacion:
+          type: string
+          readOnly: true
+          nullable: true
+        fecha_bloqueo:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        url_foto:
+          type: string
+          nullable: true
+          maxLength: 50
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        persona:
+          type: string
+          format: uuid
+          nullable: true
+      required:
+      - codigo_activacion
+      - codigo_desbloqueo
+      - codigo_recuperacion
+      - codigo_transaccion
+      - contrasena
+      - estado
+      - fecha_bloqueo
+      - fecha_creacion
+      - fecha_modificacion
+      - id
+      - intentos
+      - nombre_usuario
+      - transaccion
+      - usuario_creacion
+      - usuario_modificacion
+    UsuarioRol:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        estado:
+          type: string
+          readOnly: true
+        transaccion:
+          type: string
+          readOnly: true
+        fecha_creacion:
+          type: string
+          format: date-time
+          readOnly: true
+        fecha_modificacion:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        fecha_inicio:
+          type: string
+          format: date
+        fecha_fin:
+          type: string
+          format: date
+        usuario_creacion:
+          type: string
+          format: uuid
+          readOnly: true
+        usuario_modificacion:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        rol:
+          type: integer
+        usuario:
+          type: string
+          format: uuid
+      required:
+      - estado
+      - fecha_creacion
+      - fecha_fin
+      - fecha_inicio
+      - fecha_modificacion
+      - id
+      - rol
+      - transaccion
+      - usuario
+      - usuario_creacion
+      - usuario_modificacion
+  securitySchemes:
+    Bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

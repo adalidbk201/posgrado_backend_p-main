@@ -1062,6 +1062,46 @@ class AsistenciaViewSet(RespuestaEstandarMixin, ModelViewSet):
             status_code=status.HTTP_200_OK
         )
 
+    # =====================================================================================
+    # RETIRAR ESTUDIANTE DE UNA COLACIÓN
+    @extend_schema(
+        summary='API para retirar a un estudiante de una colación',
+        description='Actualiza el estado de asistencia a RETIRADO mediante el ID del registro.',
+        tags=['Asistencia'],
+        responses={
+            200: AsistenciaRetrieveSerializer,
+        }
+    )
+    @action(
+        detail=True,
+        methods=['patch'],
+        url_path='retirar'
+    )
+    def retirar(self, request, pk=None):
+
+        asistencia = self.get_object()
+
+        if asistencia.asistencia == 'RETIRADO':
+            return self._wrap_error(
+                'El estudiante ya se encuentra retirado',
+                {'asistencia': 'El registro ya tiene estado RETIRADO'},
+                status_code=status.HTTP_400_BAD_REQUEST
+            )
+
+        asistencia.asistencia = 'RETIRADO'
+
+        asistencia.save(
+            update_fields=['asistencia']
+        )
+
+        return self._wrap(
+            {
+                'id': str(asistencia.id),
+                'asistencia': asistencia.asistencia
+            },
+            'El estudiante fue retirado correctamente',
+            status_code=status.HTTP_200_OK
+        )
 #asistencia <- asignación butaca <- titulado
 
 class AsignacionButacaViewSet(RespuestaEstandarMixin, ModelViewSet):

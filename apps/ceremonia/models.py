@@ -72,6 +72,7 @@ class Asistencia(AuditoriaModel):
     ('ASISTIO', 'Asistió'),
     ('NO_ASISTIO', 'No asistió'),
     ('JUSTIFICADO', 'Justificado'),
+    ('RETIRADO', 'Retirado'),
     ]
     
     fecha_registro = models.DateField(db_comment='fecha  de la asistencia')

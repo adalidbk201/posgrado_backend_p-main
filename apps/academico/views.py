@@ -22,7 +22,7 @@ from apps.usuarios.models import Cuenta
 from rest_framework.decorators import action
 from rest_framework import status
 from drf_spectacular.utils import extend_schema, OpenApiParameter, OpenApiTypes
-
+from django.db.models import Q, Prefetch
 from apps.ceremonia.models import AsignacionButaca
 
 import secrets
@@ -180,32 +180,64 @@ class PersonaViewSet(PersonaRespuestaMixin, GenericViewSet):
     # LISTAR PERSONAS
     # --------------------------------------------------------------------------------------
 
+    
     @extend_schema(
         summary='API para obtener el listado de personas',
         tags=['Personas'],
     )
     def list(self, request, *args, **kwargs):
 
-        limite = _entero(request.query_params.get('limite'), 10, minimo=1)
-        saltar = _entero(request.query_params.get('saltar'), 0)
+        # Parámetros de paginación
+        pagina = _entero(
+            request.query_params.get('pagina'),
+            1,
+            minimo=1
+        )
 
-        filtro = request.query_params.get('filtro')
+        limite = _entero(
+            request.query_params.get('limite'),
+            10,
+            minimo=1
+        )
+
+        # Compatibilidad con el parámetro anterior "saltar"
+        if 'saltar' in request.query_params:
+            saltar = _entero(
+                request.query_params.get('saltar'),
+                0
+            )
+        else:
+            saltar = (pagina - 1) * limite
+
+        # Parámetro de búsqueda
+        buscar = (
+            request.query_params.get('buscar')
+            or request.query_params.get('filtro')
+            or ''
+        ).strip()
+
         orden = request.query_params.get('orden')
         sentido = request.query_params.get('sentido', 'ASC').upper()
 
+        # Obtener personas y excluir administradores
         queryset = self.get_queryset().exclude(
             cuenta__roles__rol__rol='ADMINISTRADOR'
         )
 
-        if filtro:
+        # BÚSQUEDA GLOBAL
+        if buscar:
             queryset = queryset.filter(
-                Q(cuenta__nombre_usuario__icontains=filtro) |
-                Q(nro_documento__icontains=filtro) |
-                Q(nombres__icontains=filtro) |
-                Q(primer_apellido__icontains=filtro) |
-                Q(segundo_apellido__icontains=filtro)
-            )
+                Q(nro_documento__icontains=buscar) |
+                Q(nombres__icontains=buscar) |
+                Q(primer_apellido__icontains=buscar) |
+                Q(segundo_apellido__icontains=buscar) |
+                Q(celular__icontains=buscar) |
+                Q(cuenta__nombre_usuario__icontains=buscar) |
+                Q(cuenta__estado__icontains=buscar) |
+                Q(cuenta__roles__rol__rol__icontains=buscar)
+            ).distinct()
 
+        # ORDENAMIENTO
         campo = self.CAMPOS_ORDEN.get(orden)
 
         if campo is None:
@@ -215,10 +247,13 @@ class PersonaViewSet(PersonaRespuestaMixin, GenericViewSet):
         if sentido == 'DESC':
             campo = f'-{campo}'
 
-        # 'id' como segundo criterio para que la paginación sea estable
+        # Ordenamiento estable
         queryset = queryset.order_by(campo, 'id')
 
+        # Contar después de filtrar y antes de paginar
         total = queryset.count()
+
+        # Aplicar paginación
         queryset = queryset[saltar:saltar + limite]
 
         serializer = self.get_serializer(queryset, many=True)
@@ -231,6 +266,7 @@ class PersonaViewSet(PersonaRespuestaMixin, GenericViewSet):
             'Listado obtenido correctamente',
             status_code=status.HTTP_200_OK
         )
+
 
     # --------------------------------------------------------------------------------------
     # BÚSQUEDA
@@ -895,6 +931,31 @@ class ProgramaViewSet(CambioEstadoMixin, RespuestaEstandarMixin, ModelViewSet):
             'Programa desactivado correctamente'
         )
 
+    # Nuevo embudo para obtener programas activos con sus menciones activas, para
+    # que el front pueda mostrar solo opciones válidas al crear un titulado.
+    def get_queryset(self):
+        queryset = (
+            Programa.objects
+            .select_related('grado_academico')
+            .prefetch_related(
+                Prefetch(
+                    'programamencion_set',
+                    queryset=ProgramaMencion.objects.select_related('mencion')
+                )
+            )
+            .order_by('id')
+        )
+
+        buscar = self.request.query_params.get('buscar', '').strip()
+
+        if buscar:
+            queryset = queryset.filter(
+                Q(nombre_programa__icontains=buscar) |
+                Q(grado_academico__grado_academico__icontains=buscar) |
+                Q(programamencion__mencion__mencion__icontains=buscar)
+            ).distinct()
+
+        return queryset
 
 # ==========================================================================================
 # MENCIONES
@@ -939,3 +1000,15 @@ class MencionViewSet(CambioEstadoMixin, RespuestaEstandarMixin, ModelViewSet):
             request, 'INACTIVO', 'DESACTIVACION',
             'Mención desactivada correctamente'
         )
+    
+    def get_queryset(self):
+        queryset = Mencion.objects.all()
+
+        buscar = self.request.query_params.get('buscar', '').strip()
+
+        if buscar:
+            queryset = queryset.filter(
+                Q(mencion__icontains=buscar)
+            )
+
+        return queryset.order_by('id')

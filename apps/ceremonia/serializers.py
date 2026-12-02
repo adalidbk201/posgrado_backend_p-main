@@ -7,9 +7,14 @@ from django.db import transaction
 from apps.mensajeria.services import FileService
 # =====================================================================================
 class NivelLIstSerializer(serializers.ModelSerializer):
+    nombre_sala = serializers.CharField(
+        source='sala.nombre_sala',
+        read_only=True
+    )
     class Meta:
         model = Nivel
-        fields = ['id', 'numero_nivel', 'nombre_nivel', 'filas', 'columnas']
+        fields = ['id', 'numero_nivel', 'nombre_nivel', 'filas', 'columnas','sala',
+            'nombre_sala']
 
 class NivelcreateUpdateSerializer(serializers.ModelSerializer):
     class Meta:

@@ -15,9 +15,9 @@ from apps.academico.models import Programa, Titulado
 from drf_spectacular.utils import extend_schema, OpenApiParameter, OpenApiTypes
 from rest_framework.decorators import action
 from rest_framework import status
-
+from django.db.models import Q
 from django.db import transaction
-
+from rest_framework import serializers
 from .serializers import (
     AsistenciaListSerializer,
     AsistenciaUpdateSerializer,
@@ -213,6 +213,20 @@ class SalaViewSet(RespuestaEstandarMixin, ModelViewSet):
             None,
             'Niveles y butacas eliminados, Sala reseteada.'
         )
+    
+    def get_queryset(self):
+        queryset = Sala.objects.all()
+
+        buscar = self.request.query_params.get('buscar', '').strip()
+
+        if buscar:
+            queryset = queryset.filter(
+                Q(nombre_sala__icontains=buscar) |
+                Q(niveles__nombre_nivel__icontains=buscar) |
+                Q(niveles__numero_nivel__icontains=buscar)
+            ).distinct()
+
+        return queryset.order_by('id')
 
 
 class ButacaViewSet(RespuestaEstandarMixin, ModelViewSet):
@@ -1413,11 +1427,127 @@ class NivelViewSet(RespuestaEstandarMixin, ModelViewSet):
     permission_classes = [EsAdministrador]
 
     http_method_names = [
+        'get',
         'patch',
         'delete',
         'head',
         'options'
     ]
+
+    def get_serializer_class(self):
+
+        if self.action == 'list':
+            return NivelLIstSerializer
+
+        return NivelcreateUpdateSerializer
+
+    def get_queryset(self):
+
+        queryset = Nivel.objects.select_related('sala').all()
+
+        buscar = self.request.query_params.get(
+            'buscar',
+            ''
+        ).strip()
+
+        if buscar:
+
+            filtros = (
+                Q(nombre_nivel__icontains=buscar) |
+                Q(sala__nombre_sala__icontains=buscar)
+            )
+
+            # También permite buscar por número de nivel,
+            # cantidad de filas o cantidad de columnas.
+            if buscar.isdigit():
+
+                numero = int(buscar)
+
+                filtros |= (
+                    Q(numero_nivel=numero) |
+                    Q(filas=numero) |
+                    Q(columnas=numero)
+                )
+
+            queryset = queryset.filter(filtros).distinct()
+
+        return queryset.order_by('id')
+
+    @extend_schema(
+        summary='API para actualizar un nivel de una sala',
+        tags=['Niveles']
+    )
+    def partial_update(self, request, *args, **kwargs):
+
+        nivel = self.get_object()
+
+        serializer = self.get_serializer(
+            nivel,
+            data=request.data,
+            partial=True
+        )
+
+        serializer.is_valid(raise_exception=True)
+
+        serializer.save(
+            usuario_modificacion=request.user,
+            transaccion='MODIFICACION'
+        )
+
+        return self._wrap(
+            serializer.data,
+            'Nivel actualizado correctamente',
+            status_code=status.HTTP_200_OK
+        )
+
+    @extend_schema(
+        summary='API para eliminar un nivel y sus butacas',
+        tags=['Niveles']
+    )
+    @action(
+        detail=True,
+        methods=['delete'],
+        url_path='eliminar-nivel'
+    )
+    def eliminar_nivel(self, request, *args, **kwargs):
+
+        id_nivel = kwargs.get('pk')
+
+        with transaction.atomic():
+
+            Butaca.objects.filter(nivel_id=id_nivel).delete()
+
+            nivel = self.get_object()
+            nivel.delete()
+
+        return self._wrap(
+            None,
+            'Nivel y butacas eliminados exitosamente',
+            status_code=status.HTTP_200_OK
+        )
+
+    @extend_schema(
+        summary='API para eliminar todas las butacas de un nivel',
+        tags=['Niveles']
+    )
+    @action(
+        detail=True,
+        methods=['delete'],
+        url_path='resetear'
+    )
+    def resetear_nivel(self, request, *args, **kwargs):
+
+        nivel = self.get_object()
+
+        Butaca.objects.filter(nivel_id=nivel.id).delete()
+
+        return self._wrap(
+            None,
+            'Nivel reseteado, butacas eliminadas',
+            status_code=status.HTTP_200_OK
+        )
+
+    
 
     @extend_schema(
         summary='API para actualizar un nivel de una sala',

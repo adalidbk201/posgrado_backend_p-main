@@ -818,6 +818,25 @@ class ColacionViewSet(RespuestaEstandarMixin, ModelViewSet):
             status_code=status.HTTP_200_OK
         )
 
+    def get_queryset(self):
+        queryset = Colacion.objects.select_related(
+            'sala',
+            'programa'
+        )
+
+        buscar = self.request.query_params.get('buscar', '').strip()
+
+        if buscar:
+            queryset = queryset.filter(
+                Q(turno__icontains=buscar) |
+                Q(descripcion__icontains=buscar) |
+                Q(estado__icontains=buscar) |
+                Q(sala__nombre_sala__icontains=buscar) |
+                Q(programa__nombre_programa__icontains=buscar)
+            )
+
+        return queryset.distinct().order_by('-fecha_colacion', '-id')
+
 
 class ComunicadoViewSet(RespuestaEstandarMixin, ModelViewSet):
     queryset = Comunicado.objects.all()
@@ -833,6 +852,19 @@ class ComunicadoViewSet(RespuestaEstandarMixin, ModelViewSet):
             return ComunicadoCreateUpdateSerializer
         return ComunicadoListSerializer
     
+    def get_queryset(self):
+        queryset = super().get_queryset()
+
+        buscar = self.request.query_params.get('buscar', '').strip()
+
+        if buscar:
+            queryset = queryset.filter(
+                Q(estado_comunicado__icontains=buscar) |
+                Q(descripcion__icontains=buscar) |
+                Q(fecha_expiracion__icontains=buscar)
+            )
+
+        return queryset.order_by('-fecha_expiracion')
     
     def retrieve(self, request, *args, **kwargs):
         return super().retrieve(request, *args, **kwargs)
@@ -953,14 +985,37 @@ class AsistenciaViewSet(RespuestaEstandarMixin, ModelViewSet):
         return AsistenciaSerializer
 
     def get_queryset(self):
-        return Asistencia.objects.select_related(
+        queryset = Asistencia.objects.select_related(
             'asignacion_butaca',
             'asignacion_butaca__butaca',
+            'asignacion_butaca__colacion',
             'asignacion_butaca__titulado',
             'asignacion_butaca__titulado__persona',
             'asignacion_butaca__titulado__programa',
             'asignacion_butaca__titulado__programa__grado_academico',
         )
+
+        # FILTRO POR COLACIÓN
+        id_colacion = self.request.query_params.get('colacion')
+
+        if id_colacion:
+            queryset = queryset.filter(
+                asignacion_butaca__colacion_id=id_colacion
+            )
+
+        # BÚSQUEDA POR NOMBRE, APELLIDOS, CI O ESTADO
+        buscar = self.request.query_params.get('buscar', '').strip()
+
+        if buscar:
+            queryset = queryset.filter(
+                Q(asignacion_butaca__titulado__persona__nombres__icontains=buscar) |
+                Q(asignacion_butaca__titulado__persona__primer_apellido__icontains=buscar) |
+                Q(asignacion_butaca__titulado__persona__segundo_apellido__icontains=buscar) |
+                Q(asignacion_butaca__titulado__persona__nro_documento__icontains=buscar) |
+                Q(asistencia__icontains=buscar)
+            )
+
+        return queryset.order_by('-fecha_registro')
     
     @extend_schema(
     summary='API para obtener una asistencia por ID',
@@ -1138,7 +1193,7 @@ class AsignacionButacaViewSet(RespuestaEstandarMixin, ModelViewSet):
         return AsignacionButacaListSerializer
 
     def get_queryset(self):
-        return AsignacionButaca.objects.select_related(
+        queryset = AsignacionButaca.objects.select_related(
             'colacion',
             'titulado',
             'titulado__persona',
@@ -1146,6 +1201,39 @@ class AsignacionButacaViewSet(RespuestaEstandarMixin, ModelViewSet):
             'titulado__programa__grado_academico',
             'butaca',
         )
+
+        # Filtro por colación seleccionada
+        id_colacion = self.request.query_params.get('colacion')
+
+        if id_colacion:
+            queryset = queryset.filter(colacion_id=id_colacion)
+
+        # Búsqueda global para la tabla
+        buscar = self.request.query_params.get('buscar', '').strip()
+
+        if buscar:
+            filtros = (
+                Q(titulado__persona__nombres__icontains=buscar) |
+                Q(titulado__persona__primer_apellido__icontains=buscar) |
+                Q(titulado__persona__segundo_apellido__icontains=buscar) |
+                Q(butaca__codigo_butaca__icontains=buscar) |
+                Q(colacion__turno__icontains=buscar) |
+                Q(colacion__descripcion__icontains=buscar) |
+                Q(titulado__programa__nombre_programa__icontains=buscar)
+            )
+
+            # También permitir buscar por número de fila o columna
+            if buscar.isdigit():
+                numero = int(buscar)
+
+                filtros |= (
+                    Q(butaca__fila=numero) |
+                    Q(butaca__columna=numero)
+                )
+
+            queryset = queryset.filter(filtros)
+
+        return queryset.distinct().order_by('id')
         
     @extend_schema(
         summary='API para obtener una asignación de butaca por ID',
